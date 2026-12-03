@@ -1,0 +1,25 @@
+{
+    "mappings": { 
+        "properties": {
+            "alkuperaisnimi": {
+                "type": "text",
+                "analyzer": "standard"
+            },
+            "kaannosnimi": {
+                "type": "text",
+                "analyzer": "standard"
+            },
+            "suoritusmaa": {
+                "type": "text",
+                "analyzer": "standard"
+            },
+            "suoritusvuosi": {
+                "type": "date",
+                "format": "yyyy"
+            },
+            "kesto_vuosina": {
+                "type": "integer"
+            }
+        }
+    }
+}

@@ -11,6 +11,12 @@ services:
       - OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m
     volumes:
       - verrokki-opensearch-data:/usr/share/opensearch/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:9200"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s	
 
   verrokki-opensearch-dashboards:
     container_name: "verrokki-opensearch-dashboards"
@@ -22,6 +28,36 @@ services:
       - DISABLE_SECURITY_DASHBOARDS_PLUGIN=true
     depends_on:
       - verrokki-opensearch
+
+  opensearch-init:
+    image: curlimages/curl:8.12.1
+    depends_on:
+      verrokki-opensearch:
+        condition: service_healthy
+    restart: "no"
+    volumes:
+      - ./tutkinto-index.json:/config/tutkinto-index.json:ro
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        status=$$(curl -sS -o /dev/null -w '%{http_code}' \
+          --head http://verrokki-opensearch:9200/tutkinto)
+
+        case "$$status" in
+          200)
+            echo "Index tutkinto already exists"
+            ;;
+          404)
+            curl --fail-with-body -sS \
+              -X PUT http://verrokki-opensearch:9200/tutkinto \
+              -H 'Content-Type: application/json' \
+              --data-binary @/config/tutkinto-index.json
+            ;;
+          *)
+            echo "Index existence check failed: HTTP $$status"
+            exit 1
+            ;;
+        esac
 
 volumes:
   verrokki-opensearch-data:
