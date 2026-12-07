@@ -1,0 +1,10 @@
+{ "index": { "_id": "1" } }
+{ "alkuperaisnimi": "Bachelor of Science in Nursing", "kaannosnimi": "Sairaanhoitajan kandidaatti", "suoritusmaa": "Ruotsi", "suoritusvuosi": "2018", "kesto_vuosina": 3 }
+{ "index": { "_id": "2" } }
+{ "alkuperaisnimi": "Master of Science in Computer Science", "kaannosnimi": "Tietojenkäsittelytieteen maisteri", "suoritusmaa": "Ruotsi", "suoritusvuosi": "2020", "kesto_vuosina": 2 }
+{ "index": { "_id": "3" } }
+{ "alkuperaisnimi": "Bachelor of Science in Computer Science", "kaannosnimi": "Tietojenkäsittelytieteen kandidaatti", "suoritusmaa": "Saksa", "suoritusvuosi": "2020", "kesto_vuosina": 3 }
+{ "index": { "_id": "4" } }
+{ "alkuperaisnimi": "Diplom-Ingenieur", "kaannosnimi": "Diplomi-insinööri", "suoritusmaa": "Saksa", "suoritusvuosi": "2015", "kesto_vuosina": 5 }
+{ "index": { "_id": "5" } }
+{ "alkuperaisnimi": "Licence en droit", "kaannosnimi": "Oikeustieteen kandidaatti", "suoritusmaa": "Ranska", "suoritusvuosi": "2019", "kesto_vuosina": 3 }

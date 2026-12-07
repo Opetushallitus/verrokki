@@ -1,0 +1,20 @@
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### VS Code ###
+.vscode/
+
+### Build results ###
+out
+
+.DS_Store
+
+### Claude Code ###
+claude.md
+.claude
+
+.bloop
+.metals
